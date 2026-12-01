@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8" />
+        <title>Maska: выдуманная страница для гифок README</title>
+        <!-- Maska's own stylesheets, as they are in the plugin: the kit.txt elements, the lines over the panel,
+             the aura.txt deck and the Islands theme. The page around them is our own, simplified -->
+        <link rel="stylesheet" href="../../src/plugins/maska.desktop/kit.css" />
+        <link rel="stylesheet" href="../../src/plugins/maska.desktop/links.css" />
+        <link rel="stylesheet" href="../../src/plugins/maska.desktop/aura.css" />
+        <link rel="stylesheet" href="../../src/plugins/maska.desktop/islands.css" />
+        <link rel="stylesheet" href="../../src/plugins/maska.desktop/dock.css" />
+        <link rel="stylesheet" href="demo.css" />
+    </head>
+    <body>
+        <div id="stage">
+            <div class="win" id="win">
+                <div class="titlebar">
+                    <div class="titlebar-title" id="title">Студия</div>
+                    <button class="vc-maska-family" id="family">
+                        <span data-sprite="maska" data-size="16"></span>
+                        <span class="dt-brand">maska<i>.txt</i><sup>™</sup></span>
+                    </button>
+                    <div class="wincontrols" aria-hidden="true">
+                        <i class="wc-min"></i><i class="wc-max"></i><i class="wc-close"></i>
+                    </div>
+                </div>
+
+                <div class="base_demo">
+                    <div class="content_demo">
+                        <div class="sidebar_demo" id="sidebar">
+                            <nav class="guilds_demo" id="guilds">
+                                <div class="scroller_demo" id="guild-list">
+                                    <div class="guild home">
+                                        <span class="guild-icon"
+                                            ><span data-sprite="maska" data-size="30"></span
+                                        ></span>
+                                    </div>
+                                    <div class="guild-sep"></div>
+                                    <div class="guild" data-name="Студия">
+                                        <span class="pill pill-selected"></span>
+                                        <span class="guild-icon c-purple selected">С</span>
+                                    </div>
+                                    <div class="guild" data-name="Мастерская" id="guild-hover">
+                                        <span class="pill pill-unread"></span>
+                                        <span class="guild-icon c-green">М</span>
+                                    </div>
+                                    <div class="guild" data-name="Книжный клуб">
+                                        <span class="guild-icon c-blue">К</span>
+                                    </div>
+                                    <div class="guild" data-name="Походы">
+                                        <span class="pill pill-unread"></span>
+                                        <span class="guild-icon c-pink">П</span>
+                                    </div>
+                                    <div class="guild" data-name="Кино по пятницам">
+                                        <span class="guild-icon c-orange">Кп</span>
+                                    </div>
+                                </div>
+                            </nav>
+
+                            <div class="sidebarList_demo">
+                                <div class="list-head">Студия <i class="chevron"></i></div>
+                                <div class="list-body">
+                                    <div class="category">Текстовые каналы</div>
+                                    <div class="channel selected"><b>#</b>общий</div>
+                                    <div class="channel unread">
+                                        <span class="pill pill-channel"></span><b>#</b>идеи
+                                    </div>
+                                    <div class="channel"><b>#</b>музыка</div>
+                                    <div class="category">Голосовые каналы</div>
+                                    <div class="channel voice"><b class="speaker"></b>Гостиная</div>
+                                    <div class="voice-user">
+                                        <span class="ava c-blue">Л</span>Лис
+                                    </div>
+                                    <div class="voice-user">
+                                        <span class="ava c-pink">М</span>Мила
+                                    </div>
+                                    <div class="voice-user call-only">
+                                        <span class="ava c-orange">Т</span>Тимур
+                                    </div>
+                                    <div class="voice-user call-only">
+                                        <span class="ava c-green">К</span>Кира
+                                    </div>
+                                    <div class="channel voice">
+                                        <b class="speaker"></b>Мастерская
+                                    </div>
+                                </div>
+                            </div>
+
+                            <section class="panels_demo" id="panels">
+                                <div class="voice-panel call-only">
+                                    <div class="voice-head">
+                                        <span class="voice-signal"><i></i><i></i><i></i></span>
+                                        <span class="voice-text">
+                                            <b>Голосовая связь подключена</b>
+                                            <span>Гостиная / Студия</span>
+                                        </span>
+                                        <span class="voice-leave" aria-hidden="true"></span>
+                                    </div>
+                                    <div class="voice-buttons">
+                                        <button class="vbtn" data-icon="camera"></button>
+                                        <button class="vbtn" data-icon="screen"></button>
+                                        <button class="vbtn" data-icon="rocket"></button>
+                                        <button class="vbtn" data-icon="sound"></button>
+                                        <button class="vbtn vc-maska-aura-call" id="aura-btn">
+                                            <span class="vc-maska-aura-icon">
+                                                <span data-sprite="aura" data-size="20"></span>
+                                                <i class="vc-maska-aura-dot" id="aura-dot"></i>
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="vc-maska-links-slot no-call">
+                                    <div class="vc-maska-links vc-maska-links-bar">
+                                        <div
+                                            class="vc-maska-links-row vc-maska-links-row--media"
+                                            id="media-line"
+                                        >
+                                            <span class="vc-maska-links-art">
+                                                <span class="vc-maska-links-cover cover-art"></span>
+                                                <span class="vc-maska-links-eq" id="media-eq"
+                                                    ><i></i><i></i><i></i><i></i
+                                                ></span>
+                                            </span>
+                                            <span class="vc-maska-links-text">
+                                                <span class="vc-maska-links-title"
+                                                    >Свет на подоконнике</span
+                                                >
+                                                <span class="vc-maska-links-sub"
+                                                    >Ночные окна · Apple Music</span
+                                                >
+                                            </span>
+                                            <div class="vc-maska-links-controls">
+                                                <button
+                                                    class="vc-maska-links-btn"
+                                                    data-icon="prev"
+                                                ></button>
+                                                <button
+                                                    class="vc-maska-links-btn vc-maska-links-btn--main"
+                                                    data-icon="pause"
+                                                ></button>
+                                                <button
+                                                    class="vc-maska-links-btn"
+                                                    data-icon="next"
+                                                ></button>
+                                            </div>
+                                            <span
+                                                class="vc-maska-links-line"
+                                                id="media-progress"
+                                            ></span>
+                                        </div>
+                                        <div class="vc-maska-links-row">
+                                            <span class="vc-maska-links-art">
+                                                <span
+                                                    class="vc-maska-links-cover vc-maska-links-cover--steam"
+                                                    data-icon="download"
+                                                ></span>
+                                            </span>
+                                            <span class="vc-maska-links-text">
+                                                <span class="vc-maska-links-title"
+                                                    >Долина ветров</span
+                                                >
+                                                <span class="vc-maska-links-sub" id="steam-sub"
+                                                    >Steam · 64% · 12,4 МБ/с</span
+                                                >
+                                            </span>
+                                            <span
+                                                class="vc-maska-links-line"
+                                                id="steam-progress"
+                                            ></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="profile">
+                                    <span class="ava big c-green">К<i class="status"></i></span>
+                                    <span class="profile-text"><b>Кира</b><span>В сети</span></span>
+                                    <span class="profile-buttons" aria-hidden="true">
+                                        <i data-icon="mic"></i><i data-icon="headset"></i
+                                        ><i data-icon="gear"></i>
+                                    </span>
+                                </div>
+                            </section>
+                        </div>
+
+                        <div class="page_demo">
+                            <div class="chat-view">
+                                <div class="page-head">
+                                    <b>#</b>общий<span class="topic">болтаем обо всём</span>
+                                </div>
+                                <div class="messagesWrapper_demo">
+                                    <div class="msg">
+                                        <span class="ava c-blue">Л</span>
+                                        <div>
+                                            <div class="msg-head">
+                                                <b class="n-blue">Лис</b
+                                                ><span>Сегодня в 18:02</span>
+                                            </div>
+                                            <div>Кто вечером собирается? Я принесу настолку</div>
+                                        </div>
+                                    </div>
+                                    <div class="msg">
+                                        <span class="ava c-pink">М</span>
+                                        <div>
+                                            <div class="msg-head">
+                                                <b class="n-pink">Мила</b
+                                                ><span>Сегодня в 18:04</span>
+                                            </div>
+                                            <div>Я буду! Только после семи</div>
+                                        </div>
+                                    </div>
+                                    <div class="msg">
+                                        <span class="ava c-orange">Т</span>
+                                        <div>
+                                            <div class="msg-head">
+                                                <b class="n-orange">Тимур</b
+                                                ><span>Сегодня в 18:05</span>
+                                            </div>
+                                            <div>
+                                                Скинул карту в <span class="mention">#идеи</span>,
+                                                посмотрите
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="msg">
+                                        <span class="ava c-green">К</span>
+                                        <div>
+                                            <div class="msg-head">
+                                                <b class="n-green">Кира</b
+                                                ><span>Сегодня в 18:07</span>
+                                            </div>
+                                            <div>Отлично, тогда в семь в Гостиной</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <form class="form_demo">
+                                    <div class="channelTextArea_demo">
+                                        <span class="placeholder">Написать в #общий</span>
+                                        <i data-icon="note" class="chat-btn"></i>
+                                        <i data-icon="smile" class="chat-btn"></i>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="call-view">
+                                <div class="page-head"><b class="speaker"></b>Гостиная</div>
+                                <div class="call-grid">
+                                    <div class="tile speaking">
+                                        <span class="ava huge c-blue">Л</span
+                                        ><span class="tile-name">Лис</span>
+                                    </div>
+                                    <div class="tile">
+                                        <span class="ava huge c-pink">М</span
+                                        ><span class="tile-name">Мила</span>
+                                    </div>
+                                    <div class="tile">
+                                        <span class="ava huge c-orange">Т</span
+                                        ><span class="tile-name">Тимур</span>
+                                    </div>
+                                    <div class="tile">
+                                        <span class="ava huge c-green">К</span
+                                        ><span class="tile-name">Кира</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-view vc-maska-page" id="settings-page"></div>
+                        </div>
+
+                        <div class="settings-nav">
+                            <div class="category">Настройки пользователя</div>
+                            <div class="nav-item">Моя учётная запись</div>
+                            <div class="nav-item">Профили</div>
+                            <div class="nav-item">Конфиденциальность</div>
+                            <div class="category">Vencord</div>
+                            <div class="nav-item">Vencord</div>
+                            <div class="nav-item">Плагины</div>
+                            <div class="nav-item">Темы</div>
+                            <div class="nav-item selected">dev.txt</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="peek" id="peek">
+                    <span data-sprite="maska" data-size="56" id="peek-sprite"></span>
+                </div>
+                <div class="guild-tooltip" id="tooltip" role="tooltip">Мастерская</div>
+            </div>
+
+            <!-- the card over the music line, as links.tsx draws it -->
+            <div class="vc-maska-links vc-maska-links-card" id="card" data-tinted="true">
+                <div class="vc-maska-links-card-head">
+                    <span class="vc-maska-links-card-art"
+                        ><span class="vc-maska-links-cover cover-art"></span
+                    ></span>
+                    <span class="vc-maska-links-text">
+                        <span class="vc-maska-links-title">Свет на подоконнике</span>
+                        <span class="vc-maska-links-sub">Ночные окна · Apple Music</span>
+                    </span>
+                    <div class="vc-maska-links-controls vc-maska-links-controls--big">
+                        <button class="vc-maska-links-btn" data-icon="prev"></button>
+                        <button
+                            class="vc-maska-links-btn vc-maska-links-btn--main"
+                            data-icon="pause"
+                        ></button>
+                        <button class="vc-maska-links-btn" data-icon="next"></button>
+                    </div>
+                </div>
+                <div class="vc-maska-links-card-time">
+                    <div class="vc-maska-links-seek" id="seek">
+                        <div class="dt-progress" id="card-progress"></div>
+                    </div>
+                    <span id="card-time">0:38 / 2:04</span>
+                </div>
+                <div class="vc-maska-links-lyrics" data-animate="true">
+                    <div class="vc-maska-links-lyrics-list" id="lyrics"></div>
+                </div>
+                <button class="vc-maska-links-paste">
+                    <i data-icon="paste"></i>Вставить в чат
+                </button>
+            </div>
+
+            <!-- the aura.txt deck, as aura.tsx draws it -->
+            <div class="vc-maska-aura vc-maska-aura-deck" id="deck">
+                <div class="vc-maska-aura-head">
+                    <span class="dt-tile"><span data-sprite="aura" data-size="24"></span></span>
+                    <div class="vc-maska-aura-name">
+                        <span class="dt-brand">aura<i>.txt</i><sup>™</sup></span>
+                        <div class="vc-maska-aura-status" id="aura-status">Готова</div>
+                    </div>
+                    <button class="dt-btn vc-maska-aura-icon-btn" data-icon="open"></button>
+                </div>
+                <div class="dt-seg vc-maska-aura-tabs" role="tablist">
+                    <button role="tab" data-tab="sounds">
+                        Звуки<i class="vc-maska-aura-tab-dot"></i>
+                    </button>
+                    <button role="tab" data-tab="effects">
+                        Эффекты<i class="vc-maska-aura-tab-dot"></i>
+                    </button>
+                    <button role="tab" data-tab="party">
+                        Пати<i class="vc-maska-aura-tab-dot"></i>
+                    </button>
+                </div>
+                <div class="vc-maska-aura-body" id="aura-body"></div>
+            </div>
+
+            <svg
+                class="cursor"
+                id="cursor"
+                width="22"
+                height="30"
+                viewBox="0 0 22 30"
+                aria-hidden="true"
+            >
+                <path
+                    d="M2 2v22l5.6-5.2 3.6 8.4 3.6-1.6-3.6-8.2H19L2 2Z"
+                    fill="#fff"
+                    stroke="#111"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                />
+            </svg>
+        </div>
+        <script src="demo.js"></script>
+    </body>
+</html>
