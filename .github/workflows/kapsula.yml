@@ -25,6 +25,8 @@ env:
 jobs:
     Build:
         runs-on: ubuntu-latest
+        outputs:
+            skip: ${{ steps.check.outputs.skip }}
 
         steps:
             - name: Checkout repository
@@ -44,11 +46,11 @@ jobs:
                   fi
                   git merge --no-commit --no-ff upstream/main || true
                   # Vencord's own workflows are not ours: keep only this one
-                  for f in $(git ls-files .github/workflows | grep -v '/kapsula.yml$' | sort -u); do
+                  for f in $(git ls-files .github/workflows | grep -v -E '/(kapsula|telegram).yml$' | sort -u); do
                       git rm -q -f --cached "$f" || true
                       rm -f "$f"
                   done
-                  git checkout HEAD -- .github/workflows/kapsula.yml
+                  git checkout HEAD -- .github/workflows/kapsula.yml .github/workflows/telegram.yml
                   if [ -n "$(git diff --name-only --diff-filter=U)" ]; then
                       echo "Merge conflict outside of workflows:"
                       git diff --name-only --diff-filter=U
@@ -116,3 +118,13 @@ jobs:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
                   HASH: ${{ steps.check.outputs.hash }}
                   NOTES: "Официальный Vencord с плагинами Maska и Kapsula из dev.txt; пересобирается сам при каждом обновлении Vencord. Ставится из core.txt: страница приложений → Maska → «Подключить»."
+
+    # The release is published with GITHUB_TOKEN, and its events start no other workflow,
+    # so the Telegram channel post is updated from here.
+    telegram:
+        needs: Build
+        if: needs.Build.outputs.skip != 'true'
+        uses: cxxperman/kit.txt/.github/workflows/telegram.yml@main
+        with:
+            app: maska
+        secrets: inherit
