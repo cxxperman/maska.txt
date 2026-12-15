@@ -34,7 +34,7 @@ import themeStyle from "./maska.css?managed";
 import { Peek } from "./peek";
 import peekStyle from "./peek.css?managed";
 import { clearPresence, updatePresence } from "./presence";
-import { getSnapshot, installPreset, PRESET_VERSION, restoreSnapshot, Snapshot } from "./preset";
+import { DROP_VERSION, dropUnsafePlugins, getSnapshot, installPreset, PRESET_VERSION, restoreSnapshot, Snapshot } from "./preset";
 import promosStyle from "./promos.css?managed";
 import roundedStyle from "./rounded.css?managed";
 import serversStyle from "./servers.css?managed";
@@ -156,6 +156,12 @@ const settings = definePluginSettings({
     presetApplied: {
         type: OptionType.NUMBER,
         description: "The plugin set version Maska has already turned on",
+        default: 0,
+        hidden: true
+    },
+    presetDropped: {
+        type: OptionType.NUMBER,
+        description: "Which removal of unsafe plugins Maska has already done",
         default: 0,
         hidden: true
     },
@@ -553,7 +559,17 @@ function askRestart(body: string) {
 // The dev.txt setup, once per PRESET_VERSION: the snapshot, then Vencord (preset.ts), then Maska's own
 // switches at their defaults and Islands. A snapshot that could not be written stops it until the next start
 async function installOnce() {
-    if (settings.store.presetApplied >= PRESET_VERSION) return;
+    if (settings.store.presetApplied >= PRESET_VERSION) {
+        if (settings.store.presetDropped >= DROP_VERSION) return;
+        // whoever brought their own settings back chose their plugins themselves
+        const restored = !!(await getSnapshot().catch(() => undefined))?.restoredAt;
+        if (!running) return;
+        settings.store.presetDropped = DROP_VERSION;
+        if (restored) return;
+        const off = dropUnsafePlugins();
+        if (off.length) askRestart(`Maska turned off ${off.join(", ")}: they break Discord's rules and put your account at risk. Restart Discord to finish. You can turn them back on in Vencord's plugin settings.`);
+        return;
+    }
     let changed: boolean;
     try {
         changed = await installPreset();
@@ -571,6 +587,7 @@ async function installOnce() {
         changed = true;
     }
     settings.store.presetApplied = PRESET_VERSION;
+    settings.store.presetDropped = DROP_VERSION;
     if (changed) askRestart("Maska set up Discord the dev.txt way: plugin set, theme and window. Restart Discord to finish. Your previous Vencord settings are saved — you can bring them back in Settings → dev.txt.");
 }
 
