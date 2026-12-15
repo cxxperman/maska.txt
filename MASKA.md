@@ -1,6 +1,6 @@
 # Vencord + плагин Maska
 
-**Maska** — ваш вид и ваши звонки для Discord, часть dev.txt. Это второй плагин этой сборки (`src/plugins/maska.desktop`), рядом с [Kapsula](KAPSULA.md). Сам [Vencord](https://github.com/Vendicated/Vencord) в сборке по-прежнему не меняется, и собирается она так же: GitHub забирает свежий Vencord, собирает его с обоими плагинами и выкладывает в релиз `DevBuild`.
+**Maska** — ваш вид и ваши звонки для Discord, часть dev.txt. Это второй плагин этой сборки (`src/plugins/maska.desktop`), рядом с [Kapsula](KAPSULA.md). Сам [Vencord](https://github.com/Vendicated/Vencord) в сборке по-прежнему не меняется (кроме записи об авторе плагинов в списке авторов Vencord), и собирается она так же: GitHub забирает свежий Vencord, собирает его с обоими плагинами и выкладывает в релиз `DevBuild`.
 
 **Что делает плагин.**
 

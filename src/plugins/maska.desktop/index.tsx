@@ -10,7 +10,7 @@ import { disableStyle, enableStyle, managedStyleRootNode } from "@api/Styles";
 import { getUserSettingLazy } from "@api/UserSettings";
 import ErrorBoundary from "@components/ErrorBoundary";
 import SettingsPlugin from "@plugins/_core/settings";
-import { IS_WINDOWS } from "@utils/constants";
+import { Devs, IS_WINDOWS } from "@utils/constants";
 import { createAndAppendStyle } from "@utils/css";
 import { removeFromArray } from "@utils/misc";
 import { relaunch } from "@utils/native";
@@ -802,7 +802,7 @@ const stores = () => [SelectedChannelStore, MediaEngineStore, VoiceStateStore, A
 export default definePlugin({
     name: "Maska",
     description: "Your look and your calls for Discord: the dev.txt theme (Windows 11 Fluent, transparent Acrylic window, shared accent colour, rounded corners), a ready plugin set, and your call shown to other dev.txt apps on this computer, which can mute, deafen, answer or hang up for you",
-    authors: [{ name: "cxxperman", id: 0n }],
+    authors: [Devs.cxxperman],
     enabledByDefault: true,
     dependencies: ["UserSettingsAPI"],
     settings,

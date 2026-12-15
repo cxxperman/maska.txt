@@ -5,7 +5,7 @@
  */
 
 import { getUserSettingLazy } from "@api/UserSettings";
-import { IS_WINDOWS } from "@utils/constants";
+import { Devs, IS_WINDOWS } from "@utils/constants";
 import definePlugin, { PluginNative } from "@utils/types";
 import { findByCodeLazy, findByPropsLazy, findStoreLazy } from "@webpack";
 import { ApplicationStreamingStore, CallStore, ChannelStore, GuildMemberStore, GuildStore, MediaEngineStore, PermissionsBits, PermissionStore, RelationshipStore, RestAPI, SelectedChannelStore, UserStore, VoiceStateStore } from "@webpack/common";
@@ -272,7 +272,7 @@ const stores = () => [SelectedChannelStore, MediaEngineStore, VoiceStateStore, A
 export default definePlugin({
     name: "Kapsula",
     description: "Shows your Discord call on the Kapsula island (channel, time, who is talking, mute, deafen, screen share, incoming calls) and lets you mute, deafen, share your screen, answer or leave right from the island",
-    authors: [{ name: "cxxperman", id: 0n }],
+    authors: [Devs.cxxperman],
     enabledByDefault: true,
 
     start() {
