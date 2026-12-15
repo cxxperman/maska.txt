@@ -138,7 +138,9 @@
                 "src/plugins/shikiCodeblocks.desktop/previewExample.tsx",
                 "src/utils/apng.ts",
                 "src/utils/intlHash.ts",
-                "browser/userscript.meta.js"
+                "browser/userscript.meta.js",
+                // a Sunbird plugin has to start with its own // @ header lines
+                "maska-lite/maska-lite.js"
             ],
             "rules": {
                 "simple-header/header": "off"

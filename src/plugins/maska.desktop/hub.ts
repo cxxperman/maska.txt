@@ -29,6 +29,8 @@ const PROTOCOL = 1;
 const HUB_PORT = 42080;
 const RETRY_MIN = 1000;
 const RETRY_MAX = 15000;
+// a link cut sooner than this was not a hub restart: most likely another client took the app's name
+const LIVED = 30000;
 
 export function connectHub(o: HubOptions) {
     const port = o.port ?? HUB_PORT;
@@ -43,6 +45,8 @@ export function connectHub(o: HubOptions) {
     let online = false;
     let gen = 0;
     let delay = RETRY_MIN;
+    // when the hub last welcomed this client, 0 while there is no link
+    let upSince = 0;
 
     function call(method: "GET" | "POST", body: object | null, timeout: number) {
         return new Promise<{ status: number; json: any; } | null>(resolve => {
@@ -84,8 +88,10 @@ export function connectHub(o: HubOptions) {
         if (!Array.isArray(list)) return;
         for (const m of list) {
             if (!m || typeof m.type !== "string") continue;
-            if (m.type === "welcome") setOnline(true);
-            else if (m.type !== "pong") o.onMessage(m);
+            if (m.type === "welcome") {
+                upSince = Date.now();
+                setOnline(true);
+            } else if (m.type !== "pong") o.onMessage(m);
         }
     }
 
@@ -99,7 +105,8 @@ export function connectHub(o: HubOptions) {
     }
 
     // No hub (core.txt is not running) is normal: try again quietly after 1, 2, 4… up to 15 seconds.
-    // A hub that answers 410 has just restarted and is there: say hello again right away.
+    // A hub that answers 410 after a link that lived a while has just restarted and is there: say hello again right away.
+    // A link cut sooner backs off the same way, so two clients with one app name do not push each other out in a loop
     function lost(restarted: boolean) {
         if (stopped || timer) return;
         gen++;
@@ -107,8 +114,11 @@ export function connectHub(o: HubOptions) {
         out = [];
         held?.destroy();
         setOnline(false);
+        const lived = upSince > 0 && Date.now() - upSince >= LIVED;
+        upSince = 0;
+        if (lived) delay = RETRY_MIN;
         let wait = 0;
-        if (!restarted) {
+        if (!(restarted && lived)) {
             wait = delay;
             delay = Math.min(delay * 2, RETRY_MAX);
         }
@@ -128,7 +138,6 @@ export function connectHub(o: HubOptions) {
         // the connection was restarted while this request was on its way: its answer is stale, the new hello is waiting
         if (mine !== gen) return void flush();
         if (r?.status !== 200 || typeof r.json?.client !== "string") return lost(r?.status === 410);
-        delay = RETRY_MIN;
         client = r.json.client;
         deliver(r.json.messages);
         if (first) poll(mine);

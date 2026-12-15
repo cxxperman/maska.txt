@@ -25,3 +25,6 @@ ExtensionCache/
 /settings
 
 .env
+
+# Sunbird's plugin API types (EUPL), downloaded for type-checking Maska-lite only
+maska-lite/phoenix.d.ts

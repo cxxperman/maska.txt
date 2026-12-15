@@ -133,11 +133,11 @@ check("command is received and its result returns", r.ok === true && r.data?.mut
 r = await tester.command("hub", "theme.set", { accent: "#F08A4B", reducedMotion: true });
 await until("a hub.theme change arrives through the held GET", () => heard.some(m => m.topic === "hub.theme" && m.data?.accent === "#F08A4B" && m.data?.reducedMotion === true));
 
-// 4. The hub forgets the connection (410): hello again at once, state repeated
+// 4. The hub forgets the connection (410) less than 30 s after hello: hello again after the backoff, state repeated
 seen.clear();
 const before = status.length;
 await post(port, { client: null, messages: [{ type: "hello", v: 1, app: "maska", name: "Impostor", version: "0" }] });
-await until("410: went offline and came back", () => status.length >= before + 2 && maska.online, 4000);
+await until("410: went offline and came back", () => status.length >= before + 2 && maska.online, 20000);
 await until("410: state is repeated after the new hello", () => seen.get("maska.voice")?.mute === true);
 check("410: hub.apps shows the real Maska again", apps.some(a => a.app === "maska" && a.name === "Maska"));
 
